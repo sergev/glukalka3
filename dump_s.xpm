@@ -1,0 +1,33 @@
+/* XPM */
+static char *dump_s[] = {
+/* width height num_colors chars_per_pixel */
+"    19    19        7            1",
+/* colors */
+". c #0000ff",
+"# c #4a484a",
+"a c #5a485a",
+"b c #c0c0c0",
+"c c #c5c2c5",
+"d c #d5c2d5",
+"e c #d5cad5",
+/* pixels */
+"edecedecedecedecedb",
+"cececececececececeb",
+"ecedecedecebbecedcb",
+"cec##########ceceeb",
+"ede#edecedeb#adecdb",
+"cec#cecececb#c#ceeb",
+"ece#ece...eb#a#adcb",
+"cec#cec.c..bece#eeb",
+"ede#ede.ed.bcedacdb",
+"cec#ce..ce.bece#eeb",
+"ece#e...ec.bdecadcb",
+"cec#c..ec..bece#eeb",
+"ede#edec...bcedacdb",
+"cec#cece..cbbce#eeb",
+"ece#ecedecebdecadcb",
+"cec#############eeb",
+"edecedecedebcedecdb",
+"cecececececbececeeb",
+"ecedecedecebdecedcb"
+};

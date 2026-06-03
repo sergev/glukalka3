@@ -1,0 +1,39 @@
+/* XPM */
+static char *settings_b[] = {
+/* width height num_colors chars_per_pixel */
+"    19    19       13            1",
+/* colors */
+". c #000000",
+"# c #7b7d00",
+"a c #7b7d7b",
+"b c #837d00",
+"c c #837d83",
+"d c #838100",
+"e c #838183",
+"f c #bdbebd",
+"g c #c0c0c0",
+"h c #c5bec5",
+"i c #c5c2c5",
+"j c #ffff00",
+"k c #ffffff",
+/* pixels */
+"ihifihifihifihifihi",
+"fggggggggggggggifif",
+"igififfififififhifi",
+"fgfeaeeaeaeae.iifif",
+"igiaiffififif.ffihi",
+"fghefeeakhifi.iifif",
+"igfehek#dfeai.ihifi",
+"fgiaiafbj.ak..#.fif",
+"ighefkk.djek.#j.ihi",
+"fgiaia#.k.ak..#..if",
+"igfehe.#jk...kj#.fi",
+"fgiaia.b.jkjkj.b.if",
+"ighefei.j#.kd#j.ihi",
+"fgiaikk##..j#.#j.if",
+"igfehii..f.#....ifi",
+"fgiacaacaa....fifif",
+"ighggggggggggggfihi",
+"fgififfifififififif",
+"igfihiihifihifihifi"
+};
