@@ -11,6 +11,8 @@
 #include <cstdlib>
 #include <cmath>
 #include <iostream>
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
 #include <OpenAL/al.h>
 #include <OpenAL/alc.h>
 
@@ -64,7 +66,6 @@ int init_card(char * audio_fil_name);
 
 void play(char * Buffer, int Len)
 {
-    static long long first = 0;
     ALint current_playing_state;
     int pos;
 
@@ -97,7 +98,6 @@ void play(char * Buffer, int Len)
     {
     if (buf[i])
     {
-LN:
 	alSourceUnqueueBuffers(src, 1, &buf[i]);
 	al_check_error();
 
@@ -129,15 +129,13 @@ LN:
     al_check_error();
     }
 
-    first ++;
-        
     break;
     }
 }
 
 char device_name[100] = {0};
 
-int init_card(char * audio_fil_name)
+int init_card(char *)
 {
 
 
@@ -194,8 +192,10 @@ char *** cards_list(void)
 
 
 
-    sprintf (cardslist[0][0], "%s", device_name);
-    sprintf (cardslist[0][1], "%s", device_name);
+    snprintf(cardslist[0][0], 100, "%s", device_name);
+    snprintf(cardslist[0][1], 100, "%s", device_name);
 
     return (cardslist);
 }
+
+#pragma clang diagnostic pop

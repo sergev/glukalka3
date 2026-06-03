@@ -7,9 +7,13 @@ SOURCES       = android_io.cpp \
                 
 
 
-QMAKE_CXXFLAGS += -Wno-write-strings
-QMAKE_CXXFLAGS += -Wno-unused-parameter
-QMAKE_CXXFLAGS += -Wno-unused-variable
+QMAKE_CXXFLAGS_WARN_ON = -Wall -Wextra -Werror \
+    -Wno-write-strings \
+    -Wno-unused-parameter \
+    -Wno-unused-variable \
+    -Wno-missing-field-initializers \
+    -Wno-unused-but-set-variable \
+    -Wno-sign-compare
 
 
 lessThan(QT_MAJOR_VERSION, 6):{
@@ -74,7 +78,7 @@ QT += gui
 
 TARGET = glukalka3
 
-QMAKE_CXXFLAGS_RELEASE = -g -Wno-write-strings -DFAST -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-variable -Wno-maybe-uninitialized  -Wno-stringop-truncation  -Wno-unused-but-set-variable  -Wno-sign-compare  -Wno-misleading-indentation
+QMAKE_CXXFLAGS_RELEASE = -g -DFAST
 
 greaterThan(QT_MAJOR_VERSION, 5):{
 QMAKE_CXXFLAGS_RELEASE += -std=c++17

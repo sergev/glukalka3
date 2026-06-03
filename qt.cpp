@@ -687,8 +687,8 @@ void MyClass::about()
 	char text [5000];
 
 	
-	sprintf (text, "Autor : Dmitry Sanarin dmitry@sanarin.ru\nhttps://boosty.to/glukalka/donate\nArchitecture : %d bit %s \nQt Version=%s\n ",
-		8*sizeof(void*), (Q_BYTE_ORDER == Q_BIG_ENDIAN)?"BIG_ENDIAN":"LITTLE_ENDIAN", qVersion()
+	snprintf(text, sizeof(text), "Autor : Dmitry Sanarin dmitry@sanarin.ru\nhttps://boosty.to/glukalka/donate\nArchitecture : %d bit %s \nQt Version=%s\n ",
+		(int)(8*sizeof(void*)), (Q_BYTE_ORDER == Q_BIG_ENDIAN)?"BIG_ENDIAN":"LITTLE_ENDIAN", qVersion()
 		);
 		
 
@@ -716,7 +716,7 @@ QString filename;
 void download::loadImage()
 {
 	QFile file(filename);
-	file.open(QIODevice::WriteOnly);
+	(void)file.open(QIODevice::WriteOnly);
 	file.write(m_pImgCtrl->downloadedData());
 	file.close();
 
@@ -869,7 +869,7 @@ void click(char* dir)
 	{
 		char req[500];
 
-		sprintf(req, "GET %s HTTP/1.0\r\nhttp://www.sanarin.ru/\r\n\r\n", dir);
+		snprintf(req, sizeof(req), "GET %s HTTP/1.0\r\nhttp://www.sanarin.ru/\r\n\r\n", dir);
 
 		socket->write(req);
 
@@ -917,7 +917,7 @@ void MyClass::web()
 	const QFileInfo outputDir(fromutf(ImagesDir()));
     if ((!outputDir.exists()) || (!outputDir.isDir()) || (!outputDir.isWritable())) 
 	{
-		sprintf (errm, "Your images directory (%s) does not exist,  or is not writeable. Select correct directory (Settings button->Images Path).", ImagesDir());
+		snprintf(errm, sizeof(errm), "Your images directory (%s) does not exist,  or is not writeable. Select correct directory (Settings button->Images Path).", ImagesDir());
         MessageBoxErr(errm);
         return;
     }
@@ -968,7 +968,7 @@ void MyClass::web()
 
 # if defined WEBVIEW
 	
-	sprintf(papo, "/glukalka/.Games/");
+	snprintf(papo, sizeof(papo), "/glukalka/.Games/");
 	click(papo);
 
 	line6->setText("http://www.sanarin.ru/glukalka/.Games/");
@@ -2153,7 +2153,7 @@ void paint_area1::keyReleaseEvent ( QKeyEvent * event )
 }
 
 
-void paint_area::paintEvent(QPaintEvent * p)
+void paint_area::paintEvent(QPaintEvent *)
 {
 	QPainter painter(this);
 
@@ -2190,7 +2190,7 @@ void paint_area::paintEvent(QPaintEvent * p)
 char Joy(void);
 void J(void);
 
-void paint_area1::paintEvent(QPaintEvent * p)
+void paint_area1::paintEvent(QPaintEvent *)
 {
 #if defined LINUX
 	jjjj = Joy();
@@ -2272,7 +2272,7 @@ void paint_area1::paintEvent(QPaintEvent * p)
 		font = QFont(font, painter.device());
 		painter.setFont(font);
 		painter.setPen(QColor(50, 50, 230));
-		char n[10]; sprintf(n, "%d", turbox);
+		char n[10]; snprintf(n, sizeof(n), "%d", turbox);
 		painter.drawText(QPointF(this->width()/2-215, this->height()/2+20), QString(tr("Turbo")+n+"x"));
 	}
 }
@@ -2491,7 +2491,7 @@ void GLpaint_area::paintEvent(QPaintEvent * p)
 		font = QFont(font, painter.device());
 		painter.setFont(font);
 		painter.setPen(QColor(50, 50, 230));
-		char n[10]; sprintf(n, "%d", turbox);
+		char n[10]; snprintf(n, sizeof(n), "%d", turbox);
 		painter.drawText(QPointF(this->width()/2-215, this->height()/2+20), QString(tr("Turbo")+n+"x"));
 	}
 }
@@ -2560,12 +2560,8 @@ unsigned long long Time()
 void MyClass::update()
 {
 	static int counter = 0;
-	
-	unsigned  long start;
-	static unsigned  long prev_start;
 
-	static long long first = 0;
-
+	unsigned long start;
 	start = Time();	
 
 	
@@ -2721,7 +2717,8 @@ void MyClass::update()
 
 
 #if defined _WIN32
-
+	static unsigned long prev_start;
+	static long long first = 0;
 	if (first == 20)
 	{
 		if ((start - prev_start) > 25)
@@ -2730,9 +2727,9 @@ void MyClass::update()
 			timer->start(15);
 		}
 	}
-#endif
 	prev_start = start;
-	first ++;
+	first++;
+#endif
 }
 
 
@@ -3870,7 +3867,7 @@ int main( int argc, char **argv )
 			if ((ss==sqt)||(ss==snosound)||(ss==swin)||(ss==smac)||(ss==ssolaris))
 				push = 0;
 
-			if ((ss==soss))
+			if (ss==soss)
 				push = 1;
 
 			

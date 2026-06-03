@@ -833,7 +833,7 @@ void io_readWAV(char * filename, char *);
 void byteswp(unsigned char * arg);
 
 
-void TODO (char * unused)
+void TODO (char *)
 {
 
 }
@@ -964,7 +964,7 @@ void PrintSpInfo()
 	if (TRDOS) roms = (char*)"ROMT";
 	if (new_rom == ROMSCRP) roms = (char*)"ROMS";
 
-	sprintf(message, "%04X [PC]%02X%02X%02X%02X [SP-2]%02X%02X%02X%02X%02X AF=%04X BC=%04X DE=%04X HL=%04X SP=%04X IX=%04X IY=%04X 7FFD=%02X 1FFD=%02X %s %s ",
+	snprintf(message, sizeof(message), "%04X [PC]%02X%02X%02X%02X [SP-2]%02X%02X%02X%02X%02X AF=%04X BC=%04X DE=%04X HL=%04X SP=%04X IX=%04X IY=%04X 7FFD=%02X 1FFD=%02X %s %s ",
 		PC,
 		io_readByte(PC),   io_readByte(PC+1), io_readByte(PC+2), io_readByte(PC+3),
 		io_readByte(SP-2), io_readByte(SP-1), io_readByte(SP),   io_readByte(SP+1), io_readByte(SP+2),
@@ -1502,7 +1502,7 @@ unsigned char Kempston(void)
 	return(kempston.byte);
 }
 
-void ExitWithError(int n, char * c)
+void ExitWithError(int, char *)
 {
 	TODO ((char*)"ExitWithError");
 }
@@ -9300,13 +9300,13 @@ int Fill(unsigned char * tape, unsigned int * tape_len, tape_struct * next)
 	return(errors);
 }
 
-void setZ80spd_100(int unused, int client_data, int unused_cbs)
+void setZ80spd_100(int, int client_data, int)
 {
 	TODO ((char*)"SPEED_REGULATOTS");
 	Set_z80times_per_line(client_data);
 }
 
-void tape_pauseF(int w, int client_data, int cbs)
+void tape_pauseF(int, int, int)
 {
 	tape_paused=1;
 
@@ -9529,7 +9529,7 @@ void TapeTrapSave(void)
 	showQTape=1;
 }
 
-void tape_stopF(int w, int client_data, int cbs)
+void tape_stopF(int, int, int)
 {
 	TapeNextNext();
 
@@ -9630,7 +9630,7 @@ int z80a(int interrupt)
 
 					char NNN[4] = { 0 };
 					int len = strlen(PSG_file_name);
-					sprintf(NNN, "%03d", timerfunc_counter);
+					snprintf(NNN, sizeof(NNN), "%03d", timerfunc_counter);
 					memcpy(&PSG_file_name[len - 7], NNN, 3);
 
 					not_found = 0;
@@ -10227,7 +10227,7 @@ int z80a(int interrupt)
 			//ZeroA;
 			//myFflagC_s(0);
 			//myFflagH_s(0);
-			//myFflagN_s(0);  Скорее не надо
+			//myFflagN_s(0);  пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅ
 
 			PC+=3;
 			return(13);
@@ -13538,9 +13538,8 @@ void UpdateLeds(void)
 }
 
 
-void tape_show_rec_vol(unsigned char arg)
+void tape_show_rec_vol(unsigned char)
 {
-	int color=0;
 
 
 	/*
@@ -13661,11 +13660,11 @@ void DumpPSG(char * filename, char * dir, int begin)
 	if (begin)
 	{
 		if (dir && strlen (dir))
-			sprintf(PSG_file_name, "%s/%s", dir, filename);
+			snprintf(PSG_file_name, sizeof(PSG_file_name), "%s/%s", dir, filename);
 		else
-			sprintf(PSG_file_name, "%s", filename);
+			snprintf(PSG_file_name, sizeof(PSG_file_name), "%s", filename);
 
-		sprintf (NNN, "%03d", timerfunc_counter);
+		snprintf(NNN, sizeof(NNN), "%03d", timerfunc_counter);
 		len = strlen(PSG_file_name);
 		strcpy (&PSG_file_name[len - 3], NNN);
 		strcat (PSG_file_name, ".psg");
@@ -13714,9 +13713,9 @@ void timerfunc(void)
 				if (showQTape==2)
 				{
 					if (tape_len)
-						sprintf(tstring,"Block %d/%d", tape_next->position, last_tape_p);
+						snprintf(tstring, sizeof(tstring), "Block %d/%d", tape_next->position, last_tape_p);
 					else
-						sprintf(tstring,"ERROR tape_len==0 !!");
+						snprintf(tstring, sizeof(tstring), "ERROR tape_len==0 !!");
 
 					//TapeSetString(tstring, tape_pos*100/tape_len);
 				}
@@ -13745,7 +13744,7 @@ void timerfunc(void)
 
 
 		int len = strlen(PSG_file_name);
-		sprintf (NNN, "%03d", timerfunc_counter);
+		snprintf(NNN, sizeof(NNN), "%03d", timerfunc_counter);
 		memcpy (&PSG_file_name[len - 7], NNN, 3);
 
 		disk_a = 0;
@@ -13764,7 +13763,7 @@ void Zamolchi(void)
 	Regs1[AY_AVOL]=Regs1[AY_BVOL]=Regs1[AY_CVOL]=0;
 }
 
-void MessageBoxInfo(char * s)
+void MessageBoxInfo(char *)
 {
 	TODO ((char*)"MessageBoxInfo");
 }
@@ -13783,7 +13782,7 @@ int Load48snap(char * filename, char * homedir)
 
 	if (fil==-1)
 	{
-		sprintf(tstring,"Unable to open %s", filename);
+		snprintf(tstring, sizeof(tstring), "Unable to open %s", filename);
 		MessageBoxErr(tstring);
 		return(errors);
 	}
@@ -13884,7 +13883,7 @@ LCE:
 
 	if(id!=16384)
 	{
-		sprintf(tstring,"DecompressPage failed !");
+		snprintf(tstring, sizeof(tstring), "DecompressPage failed !");
 		TODO ((char*)"MessageBoxErr(tstring);");
 	}
 }
@@ -13932,7 +13931,7 @@ LCE:
 LQ:
 	if(id!=49152)
 	{
-		sprintf(tstring,"DecompressPage failed !");
+		snprintf(tstring, sizeof(tstring), "DecompressPage failed !");
 		MessageBoxErr(tstring);
 	}
 }
@@ -13985,7 +13984,7 @@ int Loadz80(char * filename, char * startd = NULL, int pentagon = 0, unsigned ch
 
 		if (fil==-1)
 		{
-			sprintf(tstring,"Unable to open %s", filename);
+			snprintf(tstring, sizeof(tstring), "Unable to open %s", filename);
 			MessageBoxErr(tstring);
 
 			return(errors);
@@ -14086,7 +14085,7 @@ int Loadz80(char * filename, char * startd = NULL, int pentagon = 0, unsigned ch
 		}
 
 
-		sprintf(tstring,"Loadz80 : Unknown file format : buffer[30] value unknown.");
+		snprintf(tstring, sizeof(tstring), "Loadz80 : Unknown file format : buffer[30] value unknown.");
 		MessageBoxErr(tstring);
 		goto LE;
 
@@ -14166,7 +14165,7 @@ LD48:
 
 				default:
 					{
-						sprintf(tstring,"Loadz80 : Unknown file format : page number %d unknown",n);
+						snprintf(tstring, sizeof(tstring), "Loadz80 : Unknown file format : page number %d unknown",n);
 						MessageBoxErr(tstring);
 					}
 				}
@@ -14244,7 +14243,7 @@ LD:
 
 				default:
 					{
-						sprintf(tstring,"Loadz80 : Unknown file format : page number %d unknown",n);
+						snprintf(tstring, sizeof(tstring), "Loadz80 : Unknown file format : page number %d unknown",n);
 						MessageBoxErr(tstring);
 					}	
 				}
@@ -14262,14 +14261,14 @@ LD:
 
 		case 3 :
 			{
-				sprintf(tstring,"SamRam not supported.");
+				snprintf(tstring, sizeof(tstring), "SamRam not supported.");
 				MessageBoxErr(tstring);
 				goto LE;
 			}
 
 		default :
 			{
-				sprintf(tstring,"Loadz80 : Unknown file format : unknown machine type %d",buffer[34]);
+				snprintf(tstring, sizeof(tstring), "Loadz80 : Unknown file format : unknown machine type %d",buffer[34]);
 				MessageBoxErr(tstring);
 				goto LE;
 			}
@@ -14321,7 +14320,7 @@ int Load128_131103_snap(char * filename, char * homedir)
 
 	if (fil==-1)
 	{
-		sprintf(tstring,"Unable to open %s", filename);
+		snprintf(tstring, sizeof(tstring), "Unable to open %s", filename);
 		MessageBoxErr(tstring);
 		return(errors);
 	}
@@ -14415,7 +14414,6 @@ int * g_Enter (void);
 void open_file(char * directory, char * filename)
 {
 	char ext[4];
-	char extention[5]={0};
 
 
 	if (strlen(filename)<5)
@@ -14426,7 +14424,7 @@ void open_file(char * directory, char * filename)
 
 	tape_stopF(0,0,0);
 
-	sprintf(ext,"%s",&filename[strlen(filename)-3]);
+	snprintf(ext, sizeof(ext), "%s",&filename[strlen(filename)-3]);
 
 	if (io_strcasecmp(ext, (char*)"sna")==0)
 	{
@@ -14564,16 +14562,16 @@ void open_file(char * directory, char * filename)
 LQ: ;
 }
 
-void toggled_mode(int widget, int which, int state)
+void toggled_mode(int, int, int)
 {
 	//if (which==0)
-	sprintf(Mode,"48");
+	snprintf(Mode, sizeof(Mode), "48");
 	//if (which==1)
-	sprintf(Mode,"128");
+	snprintf(Mode, sizeof(Mode), "128");
 	//if (which==2)
-	sprintf(Mode,"Pentagon");
+	snprintf(Mode, sizeof(Mode), "Pentagon");
 	//if (which==3)
-	sprintf(Mode,"Scorpion");
+	snprintf(Mode, sizeof(Mode), "Scorpion");
 
 	Reset();
 }
@@ -14587,9 +14585,9 @@ void SelectTRDFile(int num, char * filename, char * dir)
 	char arg[2000];
 
 	if (dir && strlen (dir))
-		sprintf(arg, "%s/%s", dir, filename);
+		snprintf(arg, sizeof(arg), "%s/%s", dir, filename);
 	else
-		sprintf(arg, "%s", filename);
+		snprintf(arg, sizeof(arg), "%s", filename);
 
 	int messagebox = 0;
 
@@ -14603,7 +14601,7 @@ void SelectTRDFile(int num, char * filename, char * dir)
 
 	if (!FileExists(arg))
 	{
-		sprintf(tstring,"%s - No such file. Creating it. (%d)", arg, num);
+		snprintf(tstring, sizeof(tstring), "%s - No such file. Creating it. (%d)", arg, num);
 
 		if (messagebox)
 			MessageBoxInfo(tstring);
@@ -14617,7 +14615,7 @@ void SelectTRDFile(int num, char * filename, char * dir)
 		{
 			strcpy(discs[num].filename,"none");
 
-			sprintf(tstring, "Can't create %s. You must be able io_read and io_write this directory.", arg);
+			snprintf(tstring, sizeof(tstring), "Can't create %s. You must be able io_read and io_write this directory.", arg);
 
 			if (messagebox)
 				MessageBoxErr(tstring);
@@ -14647,7 +14645,7 @@ void SelectTRDFile(int num, char * filename, char * dir)
 		if (fil==-1)
 		{	
 			strcpy(discs[num].filename, "none");
-			sprintf(tstring,"Can't io_open %s.", arg);
+			snprintf(tstring, sizeof(tstring), "Can't io_open %s.", arg);
 
 			if (messagebox)
 				MessageBoxErr(tstring);
@@ -14745,9 +14743,9 @@ void SelectFDIFile(int num, char * filename, char * dir)
 	char arg[2000];
 
 	if (dir && strlen (dir))
-		sprintf(arg, "%s/%s", dir, filename);
+		snprintf(arg, sizeof(arg), "%s/%s", dir, filename);
 	else
-		sprintf(arg, "%s", filename);
+		snprintf(arg, sizeof(arg), "%s", filename);
 
 	int messagebox = 0;
 
@@ -14757,7 +14755,7 @@ void SelectFDIFile(int num, char * filename, char * dir)
 	if(fil<0)
 	{
 
-		sprintf(tstring,"Can't io_open %s.", arg);
+		snprintf(tstring, sizeof(tstring), "Can't io_open %s.", arg);
 
 		if (messagebox)
 			MessageBoxErr(tstring);
@@ -15126,14 +15124,14 @@ void OpenSCL(char * filename, int num, char * dir)
 
 
 	if (dir && strlen (dir))
-		sprintf(filenameNEW, "%s/%s", dir, filename);
+		snprintf(filenameNEW, sizeof(filenameNEW), "%s/%s", dir, filename);
 	else
-		sprintf(filenameNEW, "%s", filename);
+		snprintf(filenameNEW, sizeof(filenameNEW), "%s", filename);
 
 	if (dir && strlen (dir))
-		sprintf(filenameOLD, "%s/%s", dir, filename);
+		snprintf(filenameOLD, sizeof(filenameOLD), "%s/%s", dir, filename);
 	else
-		sprintf(filenameOLD, "%s", filename);
+		snprintf(filenameOLD, sizeof(filenameOLD), "%s", filename);
 
 	strcat(filenameNEW, ".trd");
 
@@ -15215,7 +15213,7 @@ void SaveZ80(char * path, char * dir)
 
 	if (fil==-1)
 	{
-		sprintf(message,"Error creating %s", path);
+		snprintf(message, sizeof(message), "Error creating %s", path);
 		MessageBoxErr(message);
 		return;
 	}
@@ -15354,31 +15352,31 @@ void LoadDefaults(void)
 	screen_w=640;
 	screen_h=480;
 
-	sprintf(start_directory, "%s", homedir1);
-	sprintf(Mode,"Pentagon");
-	sprintf(joystick_type, "cursor");
-	sprintf(joystick2_type, "kempston");
+	snprintf(start_directory, sizeof(start_directory), "%s", homedir1);
+	snprintf(Mode, sizeof(Mode), "Pentagon");
+	snprintf(joystick_type, sizeof(joystick_type), "cursor");
+	snprintf(joystick2_type, sizeof(joystick2_type), "kempston");
 
-	sprintf(discs[0].filename, "none");
-	sprintf(discs[1].filename, "none");
-	sprintf(discs[2].filename, "none");
-	sprintf(discs[3].filename, "none");
+	snprintf(discs[0].filename, sizeof(discs[0].filename), "none");
+	snprintf(discs[1].filename, sizeof(discs[1].filename), "none");
+	snprintf(discs[2].filename, sizeof(discs[2].filename), "none");
+	snprintf(discs[3].filename, sizeof(discs[3].filename), "none");
 	beeper_volume=12;
 
 #if defined LINUX
-	sprintf(audio_name, "/dev/dsp");
+	snprintf(audio_name, sizeof(audio_name), "/dev/dsp");
 #endif
 
 #if defined SOLARIS
-	sprintf(audio_name, "/dev/audio");
+	snprintf(audio_name, sizeof(audio_name), "/dev/audio");
 #endif
 
 #if defined WIN32
-	sprintf(audio_name, "-1");
+	snprintf(audio_name, sizeof(audio_name), "-1");
 #endif
 
 	emulator_speed=100;
-	sprintf(stereo_mode_string,"ABC");
+	snprintf(stereo_mode_string, sizeof(stereo_mode_string), "ABC");
 	kempston_mouse= off;
 	leds_global=on;
 	scan=off;
@@ -15409,122 +15407,122 @@ void SaveIniFile(void)
 	}
 
 	/*********** Zagolovok   ***********/
-	sprintf(string,"%s\n\n",ini_file_version_string);
+	snprintf(string, sizeof(string),"%s\n\n",ini_file_version_string);
 	io_write(fil, (unsigned char *)string, strlen(string));
 
-	sprintf(string,"%s\n\n","; Do not modify first and last strings !\n; Parameters Disk1_FileName - Disk4_FileName, Tape_FileName, Quick_Snapshot_Name requires FULL path\n; You can use word 'none' if no file needed\n");
+	snprintf(string, sizeof(string),"%s\n\n","; Do not modify first and last strings !\n; Parameters Disk1_FileName - Disk4_FileName, Tape_FileName, Quick_Snapshot_Name requires FULL path\n; You can use word 'none' if no file needed\n");
 	io_write(fil, (unsigned char *)string,strlen(string));
 
 
 	/************** Puti *********/
-	sprintf(string,"#Paths\n");
+	snprintf(string, sizeof(string),"#Paths\n");
 	io_write(fil, (unsigned char *)string,strlen(string));
 
-	sprintf(string,"Snapshots_path %s\n",start_directory);
+	snprintf(string, sizeof(string),"Snapshots_path %s\n",start_directory);
 	io_write(fil, (unsigned char *)string,strlen(string));
 
 
-	sprintf(string,"\n");
+	snprintf(string, sizeof(string),"\n");
 	io_write(fil, (unsigned char *)string,strlen(string));
 
 
 	/**************** Faili ******************/
-	sprintf(string,"#Files\n");
+	snprintf(string, sizeof(string),"#Files\n");
 	io_write(fil, (unsigned char *)string,strlen(string));
 
-	sprintf(string,"Disk1_FileName %s\n",discs[0].filename);
+	snprintf(string, sizeof(string),"Disk1_FileName %s\n",discs[0].filename);
 	io_write(fil, (unsigned char *)string,strlen(string));
 
-	sprintf(string,"Disk2_FileName %s\n",discs[1].filename);
+	snprintf(string, sizeof(string),"Disk2_FileName %s\n",discs[1].filename);
 	io_write(fil, (unsigned char *)string,strlen(string));
 
-	sprintf(string,"Disk3_FileName %s\n",discs[2].filename);
+	snprintf(string, sizeof(string),"Disk3_FileName %s\n",discs[2].filename);
 	io_write(fil, (unsigned char *)string,strlen(string));
 
-	sprintf(string,"Disk4_FileName %s\n",discs[3].filename);
+	snprintf(string, sizeof(string),"Disk4_FileName %s\n",discs[3].filename);
 	io_write(fil, (unsigned char *)string,strlen(string));
 
-	sprintf(string,"\n");
+	snprintf(string, sizeof(string),"\n");
 	io_write(fil, (unsigned char *)string,strlen(string));
 
 
 	/********************* HW  ************************/
-	sprintf(string,"#Hardware\n");
+	snprintf(string, sizeof(string),"#Hardware\n");
 	io_write(fil, (unsigned char *)string,strlen(string));
 
-	sprintf(string,"Mode %s //48, 128, Pentagon, Scorpion \n",Mode);
+	snprintf(string, sizeof(string),"Mode %s //48, 128, Pentagon, Scorpion \n",Mode);
 	io_write(fil, (unsigned char *)string,strlen(string));
 
 	if (joy_type==0)
-		sprintf (joystick_type, "Kempston");
+		snprintf(joystick_type, sizeof(joystick_type),"Kempston");
 	if (joy_type==1)
-		sprintf (joystick_type, "Sinclair");
+		snprintf(joystick_type, sizeof(joystick_type),"Sinclair");
 	if (joy_type==2)
-		sprintf (joystick_type, "Cursor");
+		snprintf(joystick_type, sizeof(joystick_type),"Cursor");
 	if (joy_type==3)
-		sprintf (joystick_type, "OPQA");
+		snprintf(joystick_type, sizeof(joystick_type),"OPQA");
 
 # if !defined ANDROID
 	if (* GetJ2()==0)
-		sprintf (joystick2_type, "Kempston");
+		snprintf(joystick2_type, sizeof(joystick2_type),"Kempston");
 	if (* GetJ2()==1)
-		sprintf (joystick2_type, "Sinclair");
+		snprintf(joystick2_type, sizeof(joystick2_type),"Sinclair");
 	if (* GetJ2()==2)
-		sprintf (joystick2_type, "Cursor");
+		snprintf(joystick2_type, sizeof(joystick2_type),"Cursor");
 #endif
 
 
-	sprintf(string,"Joystick_Type %s // sinclair, kempston, cursor \n", joystick_type);
+	snprintf(string, sizeof(string),"Joystick_Type %s // sinclair, kempston, cursor \n", joystick_type);
 	io_write(fil, (unsigned char *)string,strlen(string));
 
 	//printf("%s\n", string);
 
-	sprintf(string,"Joystick2_Type %s // sinclair, kempston, cursor \n", joystick2_type);
+	snprintf(string, sizeof(string),"Joystick2_Type %s // sinclair, kempston, cursor \n", joystick2_type);
 	io_write(fil, (unsigned char *)string,strlen(string));
 
-	sprintf(string,"Kempston_Mouse %d // 1=on, 0=off \n",kempston_mouse);
+	snprintf(string, sizeof(string),"Kempston_Mouse %d // 1=on, 0=off \n",kempston_mouse);
 	io_write(fil, (unsigned char *)string,strlen(string));
 
-	sprintf(string,"\n");
+	snprintf(string, sizeof(string),"\n");
 	io_write(fil, (unsigned char *)string,strlen(string));
 
 
 	/********************** Video  ****************************/
-	sprintf(string,"#Screen\n");
+	snprintf(string, sizeof(string),"#Screen\n");
 	io_write(fil, (unsigned char *)string,strlen(string));
 
-	sprintf(string,"Scan %d // 1=on, 0=off \n",scan);
+	snprintf(string, sizeof(string),"Scan %d // 1=on, 0=off \n",scan);
 	io_write(fil, (unsigned char *)string,strlen(string));
 
 
 # if !defined ANDROID
-	sprintf(string,"Filtering %d // 1=on, 0=off \n", *GetSP());
+	snprintf(string, sizeof(string),"Filtering %d // 1=on, 0=off \n", *GetSP());
 	io_write(fil,string,strlen(string));
 
-	sprintf(string,"OpenGL %d // 1=on, 0=off \n", *Get_opengl());
+	snprintf(string, sizeof(string),"OpenGL %d // 1=on, 0=off \n", *Get_opengl());
 	io_write(fil,string,strlen(string));
 
-	sprintf(string,"Keep_aspect %d // 1=on, 0=off \n", *Get_aspect());
+	snprintf(string, sizeof(string),"Keep_aspect %d // 1=on, 0=off \n", *Get_aspect());
 	io_write(fil,string,strlen(string));
 
-	sprintf(string,"5FPS %d // 1=on, 0=off \n",  *Get_slow());
+	snprintf(string, sizeof(string),"5FPS %d // 1=on, 0=off \n",  *Get_slow());
 	io_write(fil,string,strlen(string));
 #endif
 
 
-	sprintf(string,"Dimension_x %d  \n", screen_w);
+	snprintf(string, sizeof(string),"Dimension_x %d  \n", screen_w);
 	io_write(fil, (unsigned char *)string, strlen(string));
 
-	sprintf(string,"Dimension_y %d  \n", screen_h);
+	snprintf(string, sizeof(string),"Dimension_y %d  \n", screen_h);
 	io_write(fil, (unsigned char *)string,strlen(string));
 
 
-	sprintf(string,"\n");
+	snprintf(string, sizeof(string),"\n");
 	io_write(fil, (unsigned char *)string,strlen(string));
 
 
 	/************************ Sound  **************************/
-	sprintf(string,"#Sound\n");
+	snprintf(string, sizeof(string),"#Sound\n");
 	io_write(fil, (unsigned char *)string,strlen(string));
 
 	if (stereo_mode == 0)
@@ -15540,29 +15538,29 @@ void SaveIniFile(void)
 		;
 
 
-	sprintf(string,"Stereo_Mode %s // ACB, ABC, MONO \n", stereo_mode_string);
+	snprintf(string, sizeof(string),"Stereo_Mode %s // ACB, ABC, MONO \n", stereo_mode_string);
 	io_write(fil, (unsigned char *)string,strlen(string));
 
-	sprintf(string,"Beeper_Volume %d // 0-15 \n",beeper_volume);
+	snprintf(string, sizeof(string),"Beeper_Volume %d // 0-15 \n",beeper_volume);
 	io_write(fil, (unsigned char *)string,strlen(string));
 
 # if !defined ANDROID
-	sprintf(string,"Audio_system %s\n", * Get_ss());
+	snprintf(string, sizeof(string),"Audio_system %s\n", * Get_ss());
 	io_write(fil, (unsigned char *)string, strlen(string));
 #endif
 
-	sprintf(string,"Sound_Device %s\n",audio_name);
+	snprintf(string, sizeof(string),"Sound_Device %s\n",audio_name);
 	io_write(fil, (unsigned char *)string,strlen(string));
 
-	sprintf(string,"\n");
+	snprintf(string, sizeof(string),"\n");
 	io_write(fil, (unsigned char *)string,strlen(string));
 
 
 	/********************* kucha *********************/
-	sprintf(string,"#Emulation\n");
+	snprintf(string, sizeof(string),"#Emulation\n");
 	io_write(fil, (unsigned char *)string,strlen(string));
 
-	sprintf(string,"Tape_traps %d // 1=on, 0=off \n", tape_traps);
+	snprintf(string, sizeof(string),"Tape_traps %d // 1=on, 0=off \n", tape_traps);
 	io_write(fil, (unsigned char *)string,strlen(string));
 
 # if !defined ANDROID
@@ -15571,23 +15569,23 @@ void SaveIniFile(void)
 #endif
 
 
-	sprintf(string,"\n");
+	snprintf(string, sizeof(string),"\n");
 	io_write(fil, (unsigned char *)string,strlen(string));
 
 
 	/******************* Interface *******************************/
-	sprintf(string,"#Interface\n");
+	snprintf(string, sizeof(string),"#Interface\n");
 	io_write(fil, (unsigned char *)string,strlen(string));
 
-	sprintf(string,"Leds %d // 1=on, 0=off \n",leds_global);
+	snprintf(string, sizeof(string),"Leds %d // 1=on, 0=off \n",leds_global);
 	io_write(fil, (unsigned char *)string,strlen(string));
 
-	sprintf(string,"\n");
+	snprintf(string, sizeof(string),"\n");
 	io_write(fil, (unsigned char *)string,strlen(string));
 
 
 	/***************** End  *****************/
-	sprintf(string,"\nEnd of .glukalka file\n");
+	snprintf(string, sizeof(string),"\nEnd of .glukalka file\n");
 	io_write(fil, (unsigned char *)string,strlen(string));
 
 	io_close(fil);
@@ -15836,7 +15834,7 @@ void LookForIniFileEx (void)
 	//	struct passwd * userinfo;
 	int fil;
 
-	sprintf(inifilepath, "%s", "");
+	snprintf(inifilepath, sizeof(inifilepath), "%s", "");
 
 #if defined WIN32
 	strcat(inifilepath,"glukalka.ini");
@@ -15912,7 +15910,7 @@ void SetDisk(char * HOMEDIR, int n)
 {
 	char ext[4];
 
-	sprintf(ext, "%s", &HOMEDIR[strlen(HOMEDIR) - 3]);
+	snprintf(ext, sizeof(ext), "%s", &HOMEDIR[strlen(HOMEDIR) - 3]);
 
 	if (io_strcasecmp(ext, "TRD") == 0)
 	{
@@ -15993,7 +15991,7 @@ int ApplyParameters()
 	if ((io_strcasecmp(Mode,"128")!=0)&&(io_strcasecmp(Mode,"48")!=0)&&(io_strcasecmp(Mode,"Pentagon")!=0)&&(io_strcasecmp(Mode,"Scorpion")!=0))
 	{
 		printf("Invalid value of Mode=%s. Setting it to '128'.\n",Mode);
-		sprintf(Mode,"128");
+		snprintf(Mode, sizeof(Mode), "128");
 	}
 
 	/*** v kontse nado ! */
@@ -16192,7 +16190,7 @@ void p_get(int w, int client_data, int  cbs)
 		old=io_readByte(addr);
 	}
 
-	sprintf(st,"%d",old);
+	snprintf(st, sizeof(st), "%d", old);
 	///XmTextSetString(p_old,st);
 }	
 
@@ -16234,7 +16232,7 @@ void LoadPok(char * filename)
 
 	if (fil==NULL)
 	{
-		sprintf(tstring,"LoadPok : can't io_open %s for io_read.",filename);
+		snprintf(tstring, sizeof(tstring), "LoadPok : can't io_open %s for io_read.",filename);
 		MessageBoxErr(tstring);
 	}
 
@@ -16259,7 +16257,7 @@ void LoadPok(char * filename)
 
 			if (strlen(tname)>30)
 			{
-				sprintf(tstring, "LoadPok :  Unknown file format : strlen(TRAINER_NAME)=%d. Must be <= 30", strlen(tname));
+				snprintf(tstring, sizeof(tstring), "LoadPok :  Unknown file format : strlen(TRAINER_NAME)=%d. Must be <= 30", (int)strlen(tname));
 				//MessageBoxErr(tstring);
 				fclose(fil);
 				return;
@@ -16288,7 +16286,7 @@ void LoadPok(char * filename)
 
 			if (CheckBankAddrValueOld(bank, addr, value, old)!=NULL)
 			{
-				sprintf(tstring,"LoadPok :  Unknown file format : %s",CheckBankAddrValueOld(bank, addr, value, old));
+				snprintf(tstring, sizeof(tstring), "LoadPok :  Unknown file format : %s",CheckBankAddrValueOld(bank, addr, value, old));
 				//MessageBoxErr(tstring);
 				fclose(fil);
 				return;
@@ -16408,7 +16406,7 @@ void SavePok(char * filename)
 
 	if (fil==NULL)
 	{
-		sprintf(tstring,"Can't io_open %s for writing.", filename);
+		snprintf(tstring, sizeof(tstring), "Can't io_open %s for writing.", filename);
 		MessageBoxErr(tstring);
 		return;
 	}
@@ -16763,7 +16761,7 @@ void p_check_orginal_values(int w, int client_data, int cbs)
 
 			if((p->old!=old)&&(p->old!=0)) /* !!! */
 			{
-				sprintf(tstring,"%s : POKE %d,%d - comparing failed.",t->name,p->addr,p->value);
+				snprintf(tstring, sizeof(tstring), "%s : POKE %d,%d - comparing failed.",t->name,p->addr,p->value);
 				//MessageBoxInfo(tstring);
 				return;
 			}
@@ -16849,7 +16847,7 @@ void DumpAudioBegin(void)
 
 	if (sound_fil==-1)
 	{
-		sprintf(tstring, "DumpAudioBegin : can't io_create %s", filenameT);
+		snprintf(tstring, sizeof(tstring), "DumpAudioBegin : can't io_create %s", filenameT);
 		MessageBoxErr(tstring);
 		return;
 	}
@@ -17019,9 +17017,9 @@ char * Crc_Info(void)
 		if (mark==3)
 		{
 			if ((howmuch&1)>0)
-				sprintf(msg,"%d passes",(howmuch+1)/2);
+				snprintf(msg, sizeof(msg), "%d passes",(howmuch+1)/2);
 			else
-				sprintf(msg,"%d passes, inverted",howmuch/2);
+				snprintf(msg, sizeof(msg), "%d passes, inverted",howmuch/2);
 			result=msg;
 		}
 		g++;
@@ -17047,7 +17045,7 @@ char * Info(void)
 
 
 	if ((tmpblock[2]!=0)&&(tmpblock[2]!=255))
-		sprintf(infobuffer,"%s %5d %s",
+		snprintf(infobuffer, sizeof(infobuffer), "%s %5d %s",
 		"Non-standart block",bytecounter-2,Crc_Info());
 	if (tmpblock[2]==0)
 	{
@@ -17066,19 +17064,19 @@ char * Info(void)
 			}
 			leng=tmpblock[14]+256*tmpblock[15];
 			start=tmpblock[16]+256*tmpblock[17];
-			sprintf(infobuffer,"%s %s %5d %5d %s",
+			snprintf(infobuffer, sizeof(infobuffer), "%s %s %5d %5d %s",
 				name,type,start,leng,Crc_Info());
 		}
 		else
 		{
-			sprintf(infobuffer,"%s %5d %s",
+			snprintf(infobuffer, sizeof(infobuffer), "%s %5d %s",
 				"Non-standart block",bytecounter-2,Crc_Info());
 		}
 	}
 
 	if (tmpblock[2]==255)
 	{
-		sprintf(infobuffer,"%s %5d %s","*DATA*",
+		snprintf(infobuffer, sizeof(infobuffer), "%s %5d %s","*DATA*",
 			bytecounter-2,Crc_Info());
 	}
 
@@ -17506,7 +17504,7 @@ char * Description(unsigned char id)
 	case 'Z' : return("Version");
 	}
 
-	sprintf(DescriptionUnknown,"UNKNOWN=0x%X",id);
+	snprintf(DescriptionUnknown, sizeof(DescriptionUnknown), "UNKNOWN=0x%X",id);
 	return (DescriptionUnknown);
 }
 
@@ -17538,14 +17536,14 @@ char * Details(unsigned char id, unsigned int ilen, void * info, unsigned int le
 		memcpy(&tmpblock[2], data, ROM->len);
 		Info();
 
-		sprintf(tstring, " Pa=%d", ROM->pause);
-		sprintf(DetailsS, "%s%s", infobuffer, tstring);
+		snprintf(tstring, sizeof(tstring), " Pa=%d", ROM->pause);
+		snprintf(DetailsS, sizeof(DetailsS), "%s%s", infobuffer, tstring);
 
 		break;
 	case 0x11: 
 		turbo= (turbo_block_type *)info;
 
-		sprintf(DetailsS,"P=%d SF=%d SS=%d Z=%d O=%d PT=%d U=%d Pa=%d", 
+		snprintf(DetailsS, sizeof(DetailsS),"P=%d SF=%d SS=%d Z=%d O=%d PT=%d U=%d Pa=%d", 
 			turbo->pilotL,	
 			turbo->syncFL,
 			turbo->syncSL,
@@ -17560,23 +17558,23 @@ char * Details(unsigned char id, unsigned int ilen, void * info, unsigned int le
 		break;
 	case 0x12: 
 		tone= (Pure_toneT *)info;
-		sprintf(DetailsS, "Length of pulse=%d Number of pulses=%d", tone->len, tone->n);
+		snprintf(DetailsS, sizeof(DetailsS), "Length of pulse=%d Number of pulses=%d", tone->len, tone->n);
 		break;
 	case 0x13:
-		sprintf(DetailsS, "Number of pulses=%d", len/2);
+		snprintf(DetailsS, sizeof(DetailsS), "Number of pulses=%d", len/2);
 		break;
 	case 0x14: 
 		pd= (Pure_dataT *)info;
-		sprintf(DetailsS,"ZERO=%d ONE=%d Used=%d Pause=%d", 
+		snprintf(DetailsS, sizeof(DetailsS),"ZERO=%d ONE=%d Used=%d Pause=%d", 
 			pd->z, pd->o, pd->used,	pd->pause);
 		break;
 	case 0x15: 
 		direct= (direct_recT *)info;		
-		sprintf(DetailsS, "T_states_per_sample=%d Pause=%d Used=%d", direct->TS, direct->pause, direct->used);
+		snprintf(DetailsS, sizeof(DetailsS), "T_states_per_sample=%d Pause=%d Used=%d", direct->TS, direct->pause, direct->used);
 		break;
 	case 0x20:
 		len16= (unsigned short *)info;
-		sprintf(DetailsS,"Value = %d", *len16);
+		snprintf(DetailsS, sizeof(DetailsS),"Value = %d", *len16);
 		break;
 	case 0x21:
 		memcpy(DetailsS, data, len);
@@ -17585,11 +17583,11 @@ char * Details(unsigned char id, unsigned int ilen, void * info, unsigned int le
 		return("<MUST BE HIDDEN>");
 	case 0x23: 
 		Signed= (short *)info;
-		sprintf(DetailsS,"Value = %d", *Signed);
+		snprintf(DetailsS, sizeof(DetailsS),"Value = %d", *Signed);
 		break;
 	case 0x24: 
 		len16= (unsigned short *)info;
-		sprintf(DetailsS,"Number of repetitions = %d", *len16);
+		snprintf(DetailsS, sizeof(DetailsS),"Number of repetitions = %d", *len16);
 		break;
 	case 0x25:
 		return("");
@@ -17609,15 +17607,15 @@ char * Details(unsigned char id, unsigned int ilen, void * info, unsigned int le
 	case 0x35:
 		bzero(string0x12, sizeof(string0x12));
 		memcpy(string0x12, info, 0x10);
-		sprintf(DetailsS,"%s -   <IGNORED>", string0x12);
+		snprintf(DetailsS, sizeof(DetailsS),"%s -   <IGNORED>", string0x12);
 		break;
 	case 'Z' :
 		zxtape= (zxtapeT *)info;
-		sprintf (DetailsS, ".TZX version %d.%d", zxtape->major, zxtape->minor);
+		snprintf(DetailsS, sizeof(DetailsS),".TZX version %d.%d", zxtape->major, zxtape->minor);
 		break;
 
 	default :
-		sprintf(DetailsS,"UNKNOWN=0x%X",id);
+		snprintf(DetailsS, sizeof(DetailsS),"UNKNOWN=0x%X",id);
 	}
 
 	return (DetailsS);
@@ -17655,7 +17653,7 @@ void AddTapeBlock(char * arg1, unsigned char id, unsigned int len, unsigned char
 	else
 		strncpy(det, arg1, det_len);
 
-	sprintf(string, "%d", len);
+	snprintf(string, sizeof(string), "%d", len);
 
 	if (show)
 		last_tape_p = temp->position = position; //AddIntoTapeLB(des, string, det);
@@ -17725,7 +17723,7 @@ char * tape_GAInfo(unsigned char * arg)
 		case 255: id2s="Comment(s) : "; break;
 
 		default:  
-			sprintf(tts, "<UNKNOWN (%x)> : ",id); 
+			snprintf(tts, sizeof(tts), "<UNKNOWN (%x)> : ",id); 
 			id2s=tts; 
 			break;
 		}
@@ -17775,9 +17773,9 @@ char * tape_GAInfo1st(unsigned char * arg)
 	case 8:   id2s="Origin : "; break;
 	case 255: id2s="Comment(s) : "; break;
 
-	default:  
-		sprintf(tts, "<UNKNOWN (%x)> : ",id); 
-		id2s=tts; 
+	default:
+		snprintf(tts, sizeof(tts), "<UNKNOWN (%x)> : ",id);
+		id2s=tts;
 		break;
 	}
 
@@ -17968,7 +17966,7 @@ char * tape_hinfo(unsigned char len, hardwareT * h)
 
 
 		default :
-			sprintf (Uhardware, "UNKNOWN HARDWARE : Hardware Type =%d Hardware ID =%d", h[i].type, h[i].id);
+			snprintf(Uhardware, sizeof(Uhardware), "UNKNOWN HARDWARE : Hardware Type =%d Hardware ID =%d", h[i].type, h[i].id);
 			hardware = Uhardware;
 		}
 
@@ -17980,14 +17978,14 @@ char * tape_hinfo(unsigned char len, hardwareT * h)
 		case 3: vdecode = "03 - The tape DOESN'T RUN on this machine or with this hardware."; break;
 
 		default :
-			sprintf (Uvdecode, "UNKNOWN VALUE = %d", h[i].value);
+			snprintf(Uvdecode, sizeof(Uvdecode), "UNKNOWN VALUE = %d", h[i].value);
 			vdecode = Uvdecode;
 		}
 
 		if (len!=1)
-			sprintf(string, "%s :\n%s\n-----\n", hardware, vdecode);
+			snprintf(string, sizeof(string), "%s :\n%s\n-----\n", hardware, vdecode);
 		else
-			sprintf(string, "%s :\n%s", hardware, vdecode);
+			snprintf(string, sizeof(string), "%s :\n%s", hardware, vdecode);
 
 		strcat(hinfo, string);
 
@@ -18094,7 +18092,7 @@ void io_readTZX(char * filename, char * dir)
 
 	if (fil==-1)
 	{
-		sprintf(tstring,"io_readTZX : %s - can't io_open file", filename);
+		snprintf(tstring, sizeof(tstring), "io_readTZX : %s - can't io_open file", filename);
 		MessageBoxErr(tstring);
 		return;
 
@@ -18109,7 +18107,7 @@ void io_readTZX(char * filename, char * dir)
 		{
 			io_close(fil);
 			tape_type="tzx";
-			sprintf(tape_filename, "%s", filename);
+			snprintf(tape_filename, sizeof(tape_filename), "%s", filename);
 			tape_SetActiveAndPause(tapes);
 			return;
 		}
@@ -18305,7 +18303,7 @@ void io_readTZX(char * filename, char * dir)
 			io_lseek(fil,7,SEEK_CUR);
 			io_read(fil, (char *)&zxtape, 2);
 
-			sprintf (tstring, ".TZX version %d.%d", zxtape.major, zxtape.minor);
+			snprintf(tstring, sizeof(tstring), ".TZX version %d.%d", zxtape.major, zxtape.minor);
 			printf("%s\n", tstring);
 
 			AddTapeBlock("", id, 0, NULL, 2, &zxtape, show, tape_position++);
@@ -18331,7 +18329,7 @@ void io_readTZX(char * filename, char * dir)
 
 			if ((direct.TS!=158)&&(direct.TS!=79))
 			{
-				sprintf(tstring,"Number of T states per sample = %d unsupported. Supported values are 158 and 79.", direct.TS);
+				snprintf(tstring, sizeof(tstring), "Number of T states per sample = %d unsupported. Supported values are 158 and 79.", direct.TS);
 				TODO ("MessageBoxErr(tstring)");
 			}
 			else
@@ -18340,7 +18338,7 @@ void io_readTZX(char * filename, char * dir)
 			break;
 
 		default : 
-			sprintf(tstring,"io_readTZX : unknown block ID=#%X", id);
+			snprintf(tstring, sizeof(tstring), "io_readTZX : unknown block ID=#%X", id);
 			MessageBoxErr(tstring);
 			return;
 		}
@@ -18363,7 +18361,7 @@ void io_readTAP(char * filename, char * dir)
 
 	if (fil==-1)
 	{
-		sprintf(tstring,"io_readTAP : %s - can't io_open file", filename);
+		snprintf(tstring, sizeof(tstring), "io_readTAP : %s - can't io_open file", filename);
 		MessageBoxErr(tstring);
 		return;
 	}
@@ -18382,7 +18380,7 @@ void io_readTAP(char * filename, char * dir)
 		{
 			io_close(fil);
 			tape_type="tap";
-			sprintf(tape_filename, "%s", filename);
+			snprintf(tape_filename, sizeof(tape_filename), "%s", filename);
 			tape_SetActiveAndPause(tapes);
 
 			//tape_traps = on;
@@ -18395,7 +18393,7 @@ void io_readTAP(char * filename, char * dir)
 		if (io_readed!=len)
 		{
 			io_close(fil);
-			sprintf(tstring,"io_readTAP %s : Corrupted file !", filename);
+			snprintf(tstring, sizeof(tstring), "io_readTAP %s : Corrupted file !", filename);
 			MessageBoxErr(tstring);
 			return;
 		}
@@ -18453,7 +18451,7 @@ void io_readWAV(char * filename, char * dir)
 
 	if (fil==-1)
 	{
-		sprintf(tstring,"io_readWAV : %s - can't io_open file", filename);
+		snprintf(tstring, sizeof(tstring), "io_readWAV : %s - can't io_open file", filename);
 		MessageBoxErr(tstring);
 		return;
 	}
@@ -18484,7 +18482,7 @@ void io_readWAV(char * filename, char * dir)
 
 	if ((id.bits!=8)&&(id.bits!=16))
 	{
-		sprintf(tstring,"io_readWAV : bits = %d unsupported. Only 8 and 16 bit files supported !", id.bits);
+		snprintf(tstring, sizeof(tstring), "io_readWAV : bits = %d unsupported. Only 8 and 16 bit files supported !", id.bits);
 
 		MessageBoxErr(tstring);
 		io_close(fil);
@@ -18500,7 +18498,7 @@ void io_readWAV(char * filename, char * dir)
 
 	if ((id.SamplesPerSec!=11025)&&(id.SamplesPerSec!=44100)&&(id.SamplesPerSec!=22050))
 	{
-		sprintf(tstring, "SamplesPerSec=%d unsupported. Supported SamplesPerSec are : 11025, 22050, 44100", id.SamplesPerSec);
+		snprintf(tstring, sizeof(tstring), "SamplesPerSec=%d unsupported. Supported SamplesPerSec are : 11025, 22050, 44100", id.SamplesPerSec);
 
 		MessageBoxErr(tstring);
 		io_close(fil);
@@ -18610,7 +18608,7 @@ void io_readWAV(char * filename, char * dir)
 
 	io_close(fil);
 	tape_type="wav";
-	sprintf(tape_filename, "%s", filename);
+	snprintf(tape_filename, sizeof(tape_filename), "%s", filename);
 	tape_SetActiveAndPause(tapes);
 	return;
 }
@@ -18653,7 +18651,7 @@ char * tape_Group2Text(tape_struct * t)
 
 	while (TRUE)
 	{
-		sprintf(string,"%-12s %8d %s\n", Description(t->id), t->len, Details(t->id, t->ilen, t->info, t->len, t->data1));
+		snprintf(string, sizeof(string),"%-12s %8d %s\n", Description(t->id), t->len, Details(t->id, t->ilen, t->info, t->len, t->data1));
 		strcat(tape_Group2TextT, string);
 
 		t= (tape_struct *)t->next;
@@ -18679,7 +18677,7 @@ void SaveTAP(char * filename)
 
 	if(fil==-1)
 	{
-		sprintf(tstring,"SaveTAP : Can't io_create %s. You must be able to io_write this directory.", filename);
+		snprintf(tstring, sizeof(tstring), "SaveTAP : Can't io_create %s. You must be able to io_write this directory.", filename);
 		MessageBoxErr(tstring);
 		return;
 	}
@@ -18703,7 +18701,7 @@ void SaveTAP(char * filename)
 	io_close(fil);
 
 	tape_type="tap";
-	sprintf(tape_filename, "%s", filename);
+	snprintf(tape_filename, sizeof(tape_filename), "%s", filename);
 }
 
 void SaveTZX(char * filename)
@@ -18731,7 +18729,7 @@ void SaveTZX(char * filename)
 
 	if(fil==-1)
 	{
-		sprintf(tstring,"SaveTZX : Can't io_create %s. You must be able to io_write this directory.", filename);
+		snprintf(tstring, sizeof(tstring), "SaveTZX : Can't io_create %s. You must be able to io_write this directory.", filename);
 		MessageBoxErr(tstring);
 		return;
 	}
@@ -18874,7 +18872,7 @@ void SaveTZX(char * filename)
 
 
 		default:
-			sprintf(tstring, "SaveTZX : Unknown ID=#%X. This is BUG. Report it.", t->id);
+			snprintf(tstring, sizeof(tstring), "SaveTZX : Unknown ID=#%X. This is BUG. Report it.", t->id);
 			//MessageBoxErr(tstring);
 			io_close(fil);
 			return;
@@ -18906,7 +18904,7 @@ void SaveWAV(char * filename)
 
 	if(fil==-1)
 	{
-		sprintf(tstring,"SaveWAV : Can't create %s. You must be able to io_write this directory.", filename);
+		snprintf(tstring, sizeof(tstring), "SaveWAV : Can't create %s. You must be able to io_write this directory.", filename);
 		MessageBoxErr(tstring);
 		return;
 	}
@@ -18959,7 +18957,7 @@ void SaveWAV(char * filename)
 	io_close (fil);
 
 	tape_type="wav";
-	sprintf(tape_filename, "%s", filename);
+	snprintf(tape_filename, sizeof(tape_filename), "%s", filename);
 
 	/* chegoto ya tuta hotel. Chego imenno - me pomnu. !!! */
 }
