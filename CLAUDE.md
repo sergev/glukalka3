@@ -18,10 +18,30 @@ make
 ```
 
 For a release build:
+
 ```sh
 qmake CONFIG+=release glukalka3.pro
 make
 ```
+
+### Platform dependencies
+
+**Linux** — requires ALSA (`-lasound`):
+
+```sh
+sudo apt install qt6-base-dev libasound2-dev   # Debian/Ubuntu
+sudo dnf install qt6-qtbase-devel alsa-lib-devel  # Fedora
+```
+
+Run: `./glukalka3`
+
+**macOS** — requires Qt (Homebrew); OpenAL ships with the OS:
+
+```sh
+brew install qt
+```
+
+Run: `open glukalka3.app`
 
 ## Platform-Specific Audio Backends
 

@@ -41,6 +41,56 @@ You can load games and programs from these file types:
 
 Glukalka runs on **Linux**, **Windows**, **macOS**, and **Android**.
 
+## Building from source
+
+### Linux
+
+**Prerequisites:**
+
+- Qt 6 (or Qt 5) development package — includes `qmake` and the widgets/gui modules
+- ALSA development library
+- A C++ compiler (GCC or Clang)
+
+Install on Ubuntu/Debian:
+
+```sh
+sudo apt install qt6-base-dev libasound2-dev
+```
+
+Install on Fedora:
+
+```sh
+sudo dnf install qt6-qtbase-devel alsa-lib-devel
+```
+
+**Build and run:**
+
+```sh
+qmake glukalka3.pro
+make
+./glukalka3
+```
+
+### macOS
+
+**Prerequisites:**
+
+- Xcode Command Line Tools — provides the compiler and the OpenAL framework (no separate OpenAL install needed)
+- Qt 6 (or Qt 5) via Homebrew
+
+```sh
+xcode-select --install
+brew install qt
+```
+
+**Build and run:**
+
+```sh
+qmake glukalka3.pro
+make
+open glukalka3.app
+```
+
 ## License
 
 Glukalka is free software, distributed under the [GNU General Public License](https://www.gnu.org/licenses/gpl.html).
