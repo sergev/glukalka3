@@ -23,7 +23,7 @@ void play(char *buffer, int len)
     for (int i = 0; i < len; i++)
         memory[i] = buffer[i];
 
-    /// Ïðèãîòàâëèâàåì è ïèõàåì íîâûé
+    /// ÐŸÑ€Ð¸Ð³Ð¾Ñ‚Ð°Ð²Ð»Ð¸Ð²Ð°ÐµÐ¼ Ð¸ Ð¿Ð¸Ñ…Ð°ÐµÐ¼ Ð½Ð¾Ð²Ñ‹Ð¹
 
     WAVEHDR *whdr;
     WAVEHDR *whdrold;
@@ -46,7 +46,7 @@ void play(char *buffer, int len)
 
     waveOutWrite(hWO, whdr, sizeof(WAVEHDR));
 
-    /// Æä¸ì çàâåðøåíèÿ ïðîèãðûâàíèÿ ñòàðîãî
+    /// Ð–Ð´Ñ‘Ð¼ Ð·Ð°Ð²ÐµÑ€ÑˆÐµÐ½Ð¸Ñ Ð¿Ñ€Ð¾Ð¸Ð³Ñ€Ñ‹Ð²Ð°Ð½Ð¸Ñ ÑÑ‚Ð°Ñ€Ð¾Ð³Ð¾
     while (waveOutUnprepareHeader(hWO, whdrold, sizeof(WAVEHDR)) == WAVERR_STILLPLAYING) {
         // printf("W  %d %d \n", old, whdrold );
         Sleep(15);
